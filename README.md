@@ -68,6 +68,33 @@ while downloading.
 
 ## Attribution and licensing
 
+### FontCLIP model
+
+The `fontclip-vit-b32-v1/model.onnx` release asset is an FP32 image-encoder
+conversion of the official pretrained
+[FontCLIP](https://github.com/yukistavailable/FontCLIP) checkpoint, built on
+[OpenAI CLIP](https://github.com/openai/CLIP).
+
+FontCLIP's maintainer explicitly confirms that the pretrained weights are
+MIT-licensed in
+[issue #13](https://github.com/yukistavailable/FontCLIP/issues/13#issuecomment-5747272371).
+The FontCLIP ONNX model is therefore distributed under the MIT License.
+The upstream copyright notices and full license text are preserved in
+[LICENSES/FontCLIP-MIT.txt](LICENSES/FontCLIP-MIT.txt).
+
+MIT permits use, modification, redistribution, and sale, provided that the
+copyright and permission notices are retained. When redistributing the model,
+including converted or quantized versions and browser-delivered copies, include
+the full license file with the distribution. A paper citation alone does not
+replace these notices.
+
+This MIT designation applies to the FontCLIP model, not to every file in the
+bundle or every component of the upstream repository. In particular, upstream
+VPT and vector-optimization code have separate noncommercial terms; see
+[FontCLIP's license documentation](https://github.com/yukistavailable/FontCLIP#licenses).
+
+### Attribute directions
+
 The model-specific `attribute_directions.json` files were fitted using the font
 images and attribute ratings published with:
 
@@ -75,16 +102,25 @@ images and attribute ratings published with:
 > *Exploratory Font Selection Using Crowdsourced Attributes.*
 > ACM Transactions on Graphics 33(4), 2014 (Proc. SIGGRAPH).
 
-The [official dataset](https://www.dgp.toronto.edu/~donovan/font/) is distributed
-under Creative Commons Attribution-NonCommercial (CC BY-NC) without identifying
-a license version.
+The [official dataset](https://www.dgp.toronto.edu/~donovan/font/), specifically
+`attributeData/readme.txt` in
+[`attribute.zip`](https://www.dgp.toronto.edu/~donovan/font/attribute.zip),
+states Creative Commons Attribution-NonCommercial (CC BY-NC), without specifying
+a license version, and requests citation of the paper.
 
-The FontCLIP model builds on
-[FontCLIP](https://github.com/yukistavailable/FontCLIP) and
-[OpenAI CLIP](https://github.com/openai/CLIP). MobileNet V4 support used for the
-compact model is available through
-[timm](https://github.com/huggingface/pytorch-image-models). Their source-code
-licenses do not by themselves establish a license for the model weights. Model
-manifests use `NOASSERTION` when no explicit weights license has been established.
-This section is the attribution record for all model releases; attribution is
-not duplicated as a per-release asset.
+FontCLIP's MIT license does not establish a license for these separately fitted
+attribute directions. Whether the dataset's terms apply to the resulting
+vectors has not been established here. Commercial redistribution of the complete
+bundle therefore requires separate clarification for the attribute directions;
+the MIT status of the model alone does not resolve that question.
+
+### MobileNet V4 models
+
+MobileNet V4 support used for the compact model is available through
+[timm](https://github.com/huggingface/pytorch-image-models). Its source-code
+license does not by itself establish a license for the distilled model weights.
+No weights license is asserted here for the MobileNet V4 models; their training
+provenance and redistribution terms require separate review.
+
+This section records provenance and licensing by artifact. It does not assign
+one license to all model releases.
