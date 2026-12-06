@@ -7,13 +7,18 @@ This repository is the release source for optional embedding models used by
 
 Each model is published as one GitHub Release whose tag exactly matches the ID
 stored in `model.json`. That ID is also the directory name used by FontCluster
-under Application Support. Each release contains exactly these three assets:
+under Application Support. Every release contains these three assets:
 
 - `model.json`
 - `model.onnx`
 - `attribute_directions.json`
 
-FontCluster accepts model API version 1 with this fixed inference contract:
+Bundles with custom prompt support also include `text_model.onnx` and
+`tokenizer.json`. Both text assets are required together. The precision in the
+bundle name refers to the image encoder. All three v2 bundles use the same
+FP16-weight text encoder.
+
+FontCluster accepts model API version 1 with this image inference contract:
 
 | Field | Value |
 | --- | --- |
@@ -23,7 +28,7 @@ FontCluster accepts model API version 1 with this fixed inference contract:
 | Output normalization | L2-normalized |
 
 Release assets are installed together as one bundle. Attribute directions are
-model-specific and must never be reused across different model IDs.
+specific to the image encoder. Fit them again whenever its weights change.
 
 `model.json` is FontCluster's bundle manifest, not an external model format.
 It contains the model API version, identity and display metadata, an optional
@@ -46,7 +51,7 @@ directions, or any other bundle change must use a new model ID.
 
 This repository uses regular mutable GitHub Releases. FontCluster accepts
 published releases and ignores drafts and prereleases; it does not require the
-GitHub `immutable` flag. Validate all three assets before publishing. Do not
+GitHub `immutable` flag. Validate every asset before publishing. Do not
 silently replace assets after a model is available to FontCluster users;
 withdraw the release and publish the changed bundle under a new model ID.
 
@@ -54,7 +59,7 @@ withdraw the release and publish the changed bundle under a new model ID.
 
 `models/<model-id>/` contains the tracked manifest for each model.
 `releases/<model-id>.md` contains the corresponding release-note source. Large
-generated assets are not committed. Assemble the three release assets in a
+generated assets are not committed. Assemble the release assets in a
 separate staging directory after validating the model. GitHub records a SHA-256
 digest for each uploaded release asset; FontCluster verifies those digests
 while downloading.
@@ -65,6 +70,9 @@ while downloading.
 | --- | --- | --- |
 | `mobilenet-v4-medium-v1` | MobileNet V4 Medium | Default compact 512-dimensional model, downloaded on demand. |
 | `fontclip-vit-b32-v1` | FontCLIP ViT-B/32 | 512-dimensional FontCLIP ONNX model with FP32 parameters. |
+| `fontclip-vit-b32-fp32-v2` | FontCLIP ViT-B/32 FP32 | Image encoder with custom text prompts. |
+| `fontclip-vit-b32-fp16-v2` | FontCLIP ViT-B/32 FP16 | Image encoder with custom text prompts. |
+| `fontclip-vit-b32-int8-v2` | FontCLIP ViT-B/32 INT8 | Image encoder with custom text prompts. |
 
 ## Attribution and licensing
 

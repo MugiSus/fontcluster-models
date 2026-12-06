@@ -1,0 +1,14 @@
+{
+  "modelApiVersion": 1,
+  "id": "fontclip-vit-b32-fp16-v2",
+  "name": "FontCLIP ViT-B/32 FP16",
+  "description": "FontCLIP FP16 image encoder with an FP16-weight text encoder for custom attributes.",
+  "parameterCount": 87849216,
+  "checksums": {
+    "modelSha256": "8d5ceca89c98e258f2dde9c39c60ec0a2db9d8d0449d825ebc06b6019a4ca1df",
+    "textModelSha256": "08378e1a232458e170200952cf7e22c4f5427fdebe0a7aa11b880ed95501653c",
+    "tokenizerSha256": "ad064c689c2b124a4b2afe49216406fbda024989346555ae3ffed4ce0c26ebea",
+    "attributeDirectionsSha256": "5ec0998e89129b8ede140c5a317eab91373d9b7a1c523981856f840ae15e4202"
+  },
+  "fontclipLicense": "MIT License\n\nCopyright (c) yukistavailable\nCopyright (c) 2023 All authors of the paper Controlling Text-to-Image Diffusion by Orthogonal Finetuning\nCopyright (c) 2021 Kaiyang Zhou\nCopyright (c) 2021 OpenAI\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+}
